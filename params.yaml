@@ -1,0 +1,12 @@
+preparation:
+  test_size: 0.2            # part des donnees reservee a l'evaluation
+  random_state: 42          # graine du decoupage (stratifie sur la cible)
+entrainement:
+  n_estimators: 300         # nombre d'arbres
+  max_depth: 10             # profondeur maximale
+  min_samples_leaf: 5       # taille minimale d'une feuille
+  random_state: 42          # graine du modele
+decision:
+  seuil: 0.5                # probabilite a partir de laquelle on predit un defaut
+validation:
+  seuil_auc: 0.75           # sous ce seuil, le modele est refuse

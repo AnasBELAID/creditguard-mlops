@@ -1,0 +1,7 @@
+line-length = 110
+target-version = "py311"
+extend-exclude = ["apps/mobile", "apps/web_django/*/migrations", "notebooks", "tps"]
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E402"]

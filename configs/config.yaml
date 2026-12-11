@@ -1,0 +1,18 @@
+# Configuration generale du projet CreditGuard (chemins, services, noms).
+# Les reglages du modele sont dans params.yaml (suivis par DVC).
+projet: creditguard
+donnees:
+  uci_id: 350
+  url_zip: https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip
+  brut: data/raw/credit_default.csv
+  train: data/processed/train.csv
+  test: data/processed/test.csv
+  cible: defaut
+modele:
+  chemin: models/model.pkl
+  rapport_metriques: reports/metrics.json
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experience_pipeline: creditguard-pipeline
+  experience_registre: creditguard-registre
+  modele_registre: creditguard-model
