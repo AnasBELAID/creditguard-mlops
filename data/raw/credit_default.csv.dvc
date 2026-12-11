@@ -1,5 +1,5 @@
 outs:
-- md5: 5d205f92930bf2387cc19391ab0ffb39
-  size: 2698291
+- md5: bb669904c381471d0d5818548fce079d
+  size: 2696099
   hash: md5
   path: credit_default.csv

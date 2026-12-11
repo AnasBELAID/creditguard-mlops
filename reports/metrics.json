@@ -1,7 +1,7 @@
 {
-  "auc": 0.7749,
-  "f1": 0.5385,
-  "recall": 0.532,
-  "precision": 0.5452,
-  "accuracy": 0.7983
+  "auc": 0.7709,
+  "f1": 0.5257,
+  "recall": 0.5204,
+  "precision": 0.5312,
+  "accuracy": 0.7923
 }
