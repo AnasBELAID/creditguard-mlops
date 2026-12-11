@@ -1,0 +1,29 @@
+{
+  "ligne_test_csv": 2089,
+  "defaut_reel": 1,
+  "valeurs": {
+    "LIMIT_BAL": 20000,
+    "SEX": 2,
+    "EDUCATION": 3,
+    "MARRIAGE": 1,
+    "AGE": 27,
+    "PAY_0": 3,
+    "PAY_2": 2,
+    "PAY_3": 0,
+    "PAY_4": 0,
+    "PAY_5": 0,
+    "PAY_6": 0,
+    "BILL_AMT1": 16004,
+    "BILL_AMT2": 15450,
+    "BILL_AMT3": 16892,
+    "BILL_AMT4": 17396,
+    "BILL_AMT5": 14017,
+    "BILL_AMT6": 0,
+    "PAY_AMT1": 0,
+    "PAY_AMT2": 1696,
+    "PAY_AMT3": 1200,
+    "PAY_AMT4": 22,
+    "PAY_AMT5": 0,
+    "PAY_AMT6": 0
+  }
+}

@@ -7,6 +7,7 @@ entrainement:
   min_samples_leaf: 5       # taille minimale d'une feuille
   random_state: 42          # graine du modele
 decision:
-  seuil: 0.5                # probabilite a partir de laquelle on predit un defaut
+  seuil: 0.3                # probabilite a partir de laquelle on predit un defaut
+                            # (choix metier : rater un defaut coute plus qu'une fausse alerte)
 validation:
-  seuil_auc: 0.75           # sous ce seuil, le modele est refuse
+  seuil_auc: 0.76           # sous ce seuil, le modele est refuse
