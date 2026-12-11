@@ -13,7 +13,8 @@ COPY models/model_production.pkl models/model_production.json ./models/
 COPY configs/client_reference.json ./configs/
 # 6. PRATIQUE 7 : un utilisateur sans privileges, jamais root
 RUN useradd --create-home --uid 10001 app
-USER app
+# numero et non nom : Kubernetes (runAsNonRoot) ne sait verifier qu'un UID
+USER 10001
 # 7. Version du service (changee pour les mises a jour progressives)
 ARG VERSION_SERVICE=1.0
 ENV VERSION_SERVICE=${VERSION_SERVICE} PYTHONUNBUFFERED=1

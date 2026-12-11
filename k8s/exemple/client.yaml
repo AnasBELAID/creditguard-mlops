@@ -1,0 +1,16 @@
+# Client de test dans le cluster : kubectl apply -f k8s/exemple/client.yaml ; kubectl logs -f client
+# (modifier le dernier argument = duree en secondes). Hors de k8s/ : "kubectl apply -f k8s/" l'ignore.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+spec:
+  restartPolicy: Never
+  containers:
+    - name: client
+      image: creditguard-api:1.0
+      imagePullPolicy: IfNotPresent
+      command: ["python", "api/client_k8s.py", "10"]
+      envFrom:
+        - secretRef:
+            name: creditguard-secret

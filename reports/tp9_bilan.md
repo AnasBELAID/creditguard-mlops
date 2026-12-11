@@ -30,11 +30,11 @@ chaque connexion perd alors environ 2 s. Toutes les mesures utilisent 127.0.0.1.
 |---|---|---|---|
 | 1 HTTPS | espion.py | cle "admin" et les 23 valeurs du client lues en clair | octets chiffres (16 03 01 ...), reponse 0.6502 normale |
 | 2 Cle d'API | deviner_cle.py | cle trouvee en 11 essais | 10 x 401 puis 429 : IP bloquee une minute apres 10 cles fausses |
-| 3 Secrets | grep CLE_API, docker history | CLE_API = "admin" dans le code | os.environ["API_KEY"], cle de 43 caracteres dans .env (voir TP8 pour l'image) |
+| 3 Secrets | grep CLE_API, docker history | CLE_API = "admin" dans le code | os.environ["API_KEY"], cle de 43 caracteres dans .env ; image : rien dans docker history, printenv vide (Dockerfile.mauvais : cle lisible avec les deux) |
 | 4 Validation | entrees_piegees.py | 4 x 200 (plafond negatif 0.6713, SEX=7 0.6502...), 2 x 500 | 6 x 422 avant le modele |
 | 5 Limite de debit | inonder.py 100 req | 100 x 200 en 0.9 s | 52 x 200 puis 48 x 429 (60 par minute, 8 deja utilisees) |
 | 6 Erreurs discretes | provoquer_erreur.py | 500, 6 610 caracteres : chemin, ligne, instruction, bibliotheques | 422, 154 caracteres ; brouillon corrige (debug=False) : 21 caracteres |
-| 7 Sans privileges | touch dans models/ | voir TP8 (Dockerfile.mauvais) | voir TP8 (utilisateur app) |
+| 7 Sans privileges | touch dans models/ | root, fichier cree dans models/ (Dockerfile.mauvais) | utilisateur app, Permission denied |
 | 8 Journal | lecture des logs | cle=admin donnees={...23 valeurs...} | id, version, proba, duree ; 10 x 401, 7 x 422, 172 x 429 visibles |
 
 Effet de bord de la protection 2 : pendant le blocage, la bonne cle venant de la meme IP recoit aussi 429.

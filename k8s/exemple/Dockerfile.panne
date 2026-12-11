@@ -1,0 +1,3 @@
+# Version 2.1 volontairement en panne (TP8) : le modele demande n'existe pas
+FROM creditguard-api:1.0
+ENV VERSION_SERVICE=2.1 MODELE_CHEMIN=models/absent.pkl
