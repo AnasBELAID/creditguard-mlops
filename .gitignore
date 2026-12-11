@@ -31,3 +31,6 @@ dist/
 # ATTENTION : pas de data/ ici, DVC ecrit ses propres .gitignore
 reports/importances.json
 logs/
+
+# Sujets des TP (documents de l'enseignant) : gardes en local seulement
+tps/
