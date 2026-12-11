@@ -29,3 +29,4 @@ dist/
 .vscode/
 
 # ATTENTION : pas de data/ ici, DVC ecrit ses propres .gitignore
+reports/importances.json
