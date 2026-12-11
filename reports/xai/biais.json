@@ -1,0 +1,132 @@
+{
+  "seuil": 0.3,
+  "groupes": [
+    {
+      "variable": "sexe",
+      "groupe": "femme",
+      "n": 3661,
+      "taux_defaut_reel": 0.207,
+      "proba_moyenne": 0.21,
+      "taux_signale": 0.203,
+      "rappel": 0.532,
+      "faux_positifs": 0.117,
+      "auc": 0.783
+    },
+    {
+      "variable": "sexe",
+      "groupe": "homme",
+      "n": 2332,
+      "taux_defaut_reel": 0.244,
+      "proba_moyenne": 0.238,
+      "taux_signale": 0.256,
+      "rappel": 0.534,
+      "faux_positifs": 0.166,
+      "auc": 0.754
+    },
+    {
+      "variable": "age",
+      "groupe": "<30",
+      "n": 1927,
+      "taux_defaut_reel": 0.217,
+      "proba_moyenne": 0.232,
+      "taux_signale": 0.232,
+      "rappel": 0.541,
+      "faux_positifs": 0.147,
+      "auc": 0.767
+    },
+    {
+      "variable": "age",
+      "groupe": "30-39",
+      "n": 2208,
+      "taux_defaut_reel": 0.208,
+      "proba_moyenne": 0.204,
+      "taux_signale": 0.195,
+      "rappel": 0.491,
+      "faux_positifs": 0.117,
+      "auc": 0.766
+    },
+    {
+      "variable": "age",
+      "groupe": "40-49",
+      "n": 1298,
+      "taux_defaut_reel": 0.233,
+      "proba_moyenne": 0.225,
+      "taux_signale": 0.233,
+      "rappel": 0.541,
+      "faux_positifs": 0.14,
+      "auc": 0.782
+    },
+    {
+      "variable": "age",
+      "groupe": "50+",
+      "n": 560,
+      "taux_defaut_reel": 0.259,
+      "proba_moyenne": 0.241,
+      "taux_signale": 0.28,
+      "rappel": 0.628,
+      "faux_positifs": 0.159,
+      "auc": 0.783
+    },
+    {
+      "variable": "education",
+      "groupe": "autre",
+      "n": 90,
+      "taux_defaut_reel": 0.056,
+      "proba_moyenne": 0.091,
+      "taux_signale": 0.067,
+      "rappel": 0.2,
+      "faux_positifs": 0.059,
+      "auc": 0.433
+    },
+    {
+      "variable": "education",
+      "groupe": "lycee",
+      "n": 1044,
+      "taux_defaut_reel": 0.263,
+      "proba_moyenne": 0.247,
+      "taux_signale": 0.285,
+      "rappel": 0.578,
+      "faux_positifs": 0.181,
+      "auc": 0.762
+    },
+    {
+      "variable": "education",
+      "groupe": "master+",
+      "n": 2090,
+      "taux_defaut_reel": 0.179,
+      "proba_moyenne": 0.19,
+      "taux_signale": 0.166,
+      "rappel": 0.443,
+      "faux_positifs": 0.105,
+      "auc": 0.748
+    },
+    {
+      "variable": "education",
+      "groupe": "universite",
+      "n": 2769,
+      "taux_defaut_reel": 0.242,
+      "proba_moyenne": 0.239,
+      "taux_signale": 0.249,
+      "rappel": 0.568,
+      "faux_positifs": 0.147,
+      "auc": 0.782
+    }
+  ],
+  "ecarts": {
+    "age": {
+      "rappel": 0.137,
+      "faux_positifs": 0.042,
+      "auc": 0.017
+    },
+    "education": {
+      "rappel": 0.378,
+      "faux_positifs": 0.122,
+      "auc": 0.349
+    },
+    "sexe": {
+      "rappel": 0.002,
+      "faux_positifs": 0.049,
+      "auc": 0.029
+    }
+  }
+}
