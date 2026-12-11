@@ -37,8 +37,8 @@ stages:
       size: 2156588
     - path: src/creditguard/modele.py
       hash: md5
-      md5: 89068b4315f763398f03547768aae967
-      size: 1130
+      md5: 77e408dcdbd422c1c6c969f0a57ad79b
+      size: 1375
     - path: src/entrainer.py
       hash: md5
       md5: da263bc5cb6f59d86749b4cb32646ad0
