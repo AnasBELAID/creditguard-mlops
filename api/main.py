@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import secrets
+import socket
 import time
 import uuid
 from collections import defaultdict, deque
@@ -23,6 +24,8 @@ CLE_API = os.environ["API_KEY"]                      # PRATIQUE 3 : secret lu da
 LIMITE = int(os.getenv("LIMITE_PAR_MINUTE", "60"))   # PRATIQUE 5 : requetes par minute et par cle
 LIMITE_ECHECS = int(os.getenv("LIMITE_ECHECS_PAR_MINUTE", "10"))   # cles fausses par minute et par IP
 CHEMIN = Path(os.getenv("MODELE_CHEMIN", "models/model_production.pkl"))
+VERSION_SERVICE = os.getenv("VERSION_SERVICE", "1.0")     # version du code (mises a jour k8s)
+HOTE = socket.gethostname()                          # nom du conteneur ou du pod qui repond
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 journal = logging.getLogger("creditguard-api")
@@ -125,7 +128,7 @@ def limiter_debit(request: Request, cle: str = Depends(verifier_cle)):
 
 @app.get("/health")
 def health():
-    return {"statut": "ok", "modele_charge": modele is not None}
+    return {"statut": "ok", "modele_charge": modele is not None, "version_service": VERSION_SERVICE, "hote": HOTE}
 
 
 @app.get("/v1/model-info", dependencies=[Depends(limiter_debit)])
