@@ -1,0 +1,37 @@
+{
+  "lightgbm creditguard@production": {
+    "auc": 0.7718,
+    "f1": 0.5306,
+    "defauts_detectes": 707
+  },
+  "logistique, montants bruts": {
+    "auc": 0.716,
+    "f1": 0.4979,
+    "defauts_detectes": 596
+  },
+  "logistique, log1p(montants)": {
+    "auc": 0.7376,
+    "f1": 0.5145,
+    "defauts_detectes": 681
+  },
+  "arbre profondeur 2 (4 feuilles)": {
+    "auc": 0.6861,
+    "f1": 0.5067,
+    "defauts_detectes": 607
+  },
+  "arbre profondeur 3 (8 feuilles)": {
+    "auc": 0.7234,
+    "f1": 0.5067,
+    "defauts_detectes": 607
+  },
+  "arbre profondeur 6 (45 feuilles)": {
+    "auc": 0.7476,
+    "f1": 0.5059,
+    "defauts_detectes": 619
+  },
+  "arbre profondeur None (351 feuilles)": {
+    "auc": 0.7416,
+    "f1": 0.5044,
+    "defauts_detectes": 750
+  }
+}
