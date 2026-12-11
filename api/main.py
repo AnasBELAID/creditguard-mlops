@@ -15,12 +15,16 @@ import joblib
 import pandas as pd
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, Security
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, ConfigDict, Field
 
 load_dotenv()                                        # lit .env s'il existe (jamais dans l'image)
 CLE_API = os.environ["API_KEY"]                      # PRATIQUE 3 : secret lu dans l'environnement
+CLES = {"serveur": CLE_API}                          # cle secrete (Django, scripts)
+if os.getenv("CLE_APP_MOBILE"):                      # cle publique de l'application mobile (TP10) :
+    CLES["mobile"] = os.environ["CLE_APP_MOBILE"]    # lisible dans l'app, elle identifie sans proteger
 LIMITE = int(os.getenv("LIMITE_PAR_MINUTE", "60"))   # PRATIQUE 5 : requetes par minute et par cle
 LIMITE_ECHECS = int(os.getenv("LIMITE_ECHECS_PAR_MINUTE", "10"))   # cles fausses par minute et par IP
 CHEMIN = Path(os.getenv("MODELE_CHEMIN", "models/model_production.pkl"))
@@ -35,6 +39,13 @@ VERSION_MODELE = f"{FICHE['nom']}:{FICHE['version']}"
 SEUIL = float(FICHE["seuil"])
 VARIABLES = list(modele.feature_names_in_)
 app = FastAPI(title="API CreditGuard - defaut de paiement", version="1.0.0", debug=False)
+
+# CORS : une page web (Expo 8081, autre page 8082) n'a le droit d'appeler l'API que si son adresse
+# figure dans ORIGINES_WEB (.env), separees par des virgules. Jamais "*".
+ORIGINES = [o.strip() for o in os.getenv("ORIGINES_WEB", "").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINES, allow_methods=["GET", "POST"],
+                   allow_headers=["Content-Type", "X-API-Key"], expose_headers=["X-Id-Requete"])
+journal.info("origines web autorisees (CORS) : %s", ORIGINES or "AUCUNE")
 
 PAY = {"ge": -2, "le": 9, "description": "retard de paiement en mois (-2 = rien a payer, -1 = paye)"}
 BILL = {"ge": -1_000_000, "le": 5_000_000, "description": "montant du releve (NT$), negatif = avoir"}
@@ -110,10 +121,13 @@ def verifier_cle(request: Request, cle: str | None = Security(schema_cle)):
     if len(_fenetre(echecs[ip], maintenant)) >= LIMITE_ECHECS:
         journal.warning("blocage id=%s motif=trop_de_cles_fausses", request.state.id_requete)
         raise HTTPException(status_code=429, detail="trop d'essais de cle, reessayez dans une minute")
-    if not cle or not secrets.compare_digest(cle.encode(), CLE_API.encode()):
+    trouve = [nom for nom, vraie in CLES.items()
+              if cle and secrets.compare_digest(cle.encode(), vraie.encode())]
+    if not trouve:
         echecs[ip].append(maintenant)
         journal.warning("refus id=%s motif=cle_absente_ou_invalide", request.state.id_requete)
         raise HTTPException(status_code=401, detail="cle d'API absente ou invalide")
+    request.state.client_api = trouve[0]              # "serveur" ou "mobile", pour le journal
     return cle
 
 
@@ -128,7 +142,8 @@ def limiter_debit(request: Request, cle: str = Depends(verifier_cle)):
 
 @app.get("/health")
 def health():
-    return {"statut": "ok", "modele_charge": modele is not None, "version_service": VERSION_SERVICE, "hote": HOTE}
+    return {"statut": "ok", "modele_charge": modele is not None,
+            "version_service": VERSION_SERVICE, "hote": HOTE}
 
 
 @app.get("/v1/model-info", dependencies=[Depends(limiter_debit)])
@@ -144,7 +159,8 @@ def predict(client: Client, request: Request):
     p = float(modele.predict_proba(X)[0, 1])
     rid = request.state.id_requete
     duree = (time.perf_counter() - debut) * 1000
-    journal.info("prediction id=%s version=%s proba=%.4f defaut=%s duree_ms=%.1f",
-                 rid, VERSION_MODELE, p, p >= SEUIL, duree)   # PRATIQUE 8 : aucune donnee client
+    journal.info("prediction id=%s client=%s version=%s proba=%.4f defaut=%s duree_ms=%.1f",
+                 rid, request.state.client_api, VERSION_MODELE, p, p >= SEUIL,
+                 duree)                              # PRATIQUE 8 : aucune donnee client
     return Prediction(defaut=p >= SEUIL, probabilite=round(p, 4),
                       version_modele=VERSION_MODELE, id_requete=rid)

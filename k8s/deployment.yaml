@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: creditguard-api
+  labels:
+    app: creditguard-api
+spec:
+  replicas: 2                          # nombre de copies souhaitees
+  selector:
+    matchLabels:
+      app: creditguard-api             # les pods geres : ceux qui portent cette etiquette
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0                # jamais moins de 2 pods prets pendant une mise a jour
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: creditguard-api
+    spec:
+      securityContext:
+        runAsNonRoot: true             # refuse de demarrer une image qui tourne en root
+      containers:
+        - name: api
+          image: creditguard-api:1.0
+          imagePullPolicy: IfNotPresent   # image chargee par kind, pas de telechargement
+          ports:
+            - containerPort: 8000
+          env:
+            - name: API_KEY            # la cle vient du Secret, jamais de l'image
+              valueFrom:
+                secretKeyRef:
+                  name: creditguard-secret
+                  key: API_KEY
+            - name: LIMITE_PAR_MINUTE  # le client de test du TP8 envoie beaucoup de requetes
+              value: "100000"
+            - name: ORIGINES_WEB
+              value: "http://localhost:8081,http://localhost:8082"
+          lifecycle:
+            preStop:                   # avant l'arret : 5 s pour finir les requetes en cours
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:              # pas de trafic tant que /health ne repond pas
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          livenessProbe:               # redemarre le conteneur s'il ne repond plus
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:                  # reserve pour chaque pod
+              cpu: "100m"
+              memory: "256Mi"
+            limits:                    # plafond a ne pas depasser
+              cpu: "500m"
+              memory: "512Mi"

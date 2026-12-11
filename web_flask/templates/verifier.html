@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>CreditGuard - controle du risque</title>
+<style>
+ body{font-family:Calibri,Arial,sans-serif;background:#F2F5FB;color:#22304F;margin:0}
+ header{background:#1B2A5B;color:#fff;padding:14px 28px;font-size:20px;font-weight:bold}
+ header small{color:#7FE3CD;font-weight:normal;margin-left:10px}
+ main{max-width:760px;margin:24px auto;background:#fff;border:1px solid #E2E7F2;padding:22px 28px}
+ .grille{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+ label{display:block;margin-top:8px;font-weight:bold;font-size:14px}
+ input{width:100%;padding:6px;font-size:15px;margin-top:3px;box-sizing:border-box}
+ button{margin-top:18px;background:#00B396;color:#fff;border:0;padding:10px 22px;font-size:16px}
+ .ok{background:#D6F1EA;color:#0B4F47;padding:12px;margin-top:16px}
+ .alerte{background:#FDF1F0;color:#B03E38;padding:12px;margin-top:16px}
+</style></head>
+<body><header>CreditGuard <small>application web Flask - {{ version }}</small></header>
+<main>
+  <form method="post"><div class="grille">
+    {% for nom, libelle, mini, maxi in champs %}
+    <label>{{ libelle }}<input name="{{ nom }}" value="{{ valeurs[nom] }}"></label>
+    {% endfor %}
+  </div><button>Verifier</button></form>
+  {% if erreur %}<div class="alerte">{{ erreur }}</div>{% endif %}
+  {% if resultat %}
+  <div class="{{ 'alerte' if resultat.defaut else 'ok' }}" id="resultat">
+    {{ 'Defaut probable' if resultat.defaut else 'Pas de defaut prevu' }} : probabilite {{ resultat.probabilite }}</div>
+  {% endif %}
+</main></body></html>

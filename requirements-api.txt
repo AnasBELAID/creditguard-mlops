@@ -1,0 +1,11 @@
+# Dependances de l'image de l'API (TP8) : memes versions que l'environnement qui a entraine le modele
+fastapi==0.165.2
+uvicorn==0.56.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+joblib==1.6.0

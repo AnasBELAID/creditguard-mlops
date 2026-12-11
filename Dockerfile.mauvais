@@ -1,0 +1,13 @@
+# CONTRE-EXEMPLE (TP9 etape 11) : NE PAS UTILISER
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+COPY api/__init__.py api/main.py ./api/
+COPY models/model_production.pkl models/model_production.json ./models/
+# FAILLE 3 : la cle est ecrite dans l'image
+ENV API_KEY=k3y-ex3mple-2026
+# FAILLE 7 : aucune instruction USER, le service tourne en root
+EXPOSE 8000
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

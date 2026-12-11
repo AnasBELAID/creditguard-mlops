@@ -1,0 +1,17 @@
+# Lancement local de l'API conteneurisee : docker compose up -d --build
+services:
+  api:
+    build: .
+    image: creditguard-api:1.0
+    container_name: creditguard-api
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      ORIGINES_WEB: "http://localhost:8081,http://localhost:8082"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 3

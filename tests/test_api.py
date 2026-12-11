@@ -10,6 +10,8 @@ pytestmark = pytest.mark.skipif(not MODELE.exists(), reason="modele exporte abse
 
 os.environ["API_KEY"] = "cle-de-test-uniquement"         # avant l'import de l'API
 os.environ["LIMITE_PAR_MINUTE"] = "1000"
+os.environ["CLE_APP_MOBILE"] = "cle-app-mobile-tp10"
+os.environ["ORIGINES_WEB"] = "http://localhost:8081,http://localhost:8082"
 
 if MODELE.exists():
     from fastapi.testclient import TestClient
@@ -87,3 +89,19 @@ def test_trop_de_cles_fausses(monkeypatch):              # 429 avant meme de tes
              for i in range(4)]
     assert codes == [401, 401, 401, 429]
     assert client.post("/v1/predict", json=REF, headers=CLE).status_code == 429
+
+
+def test_cle_mobile_acceptee():                          # cle publique de l'application (TP10)
+    r = client.post("/v1/predict", json=REF, headers={"X-API-Key": "cle-app-mobile-tp10"})
+    assert r.status_code == 200 and r.json()["probabilite"] == 0.6502
+
+
+@pytest.mark.parametrize("origine, attendu", [("http://localhost:8081", 200),
+                                              ("http://localhost:8082", 200),
+                                              ("http://localhost:9999", 400)])
+def test_cors(origine, attendu):                         # pre-verification d'un navigateur
+    r = client.options("/v1/predict", headers={"Origin": origine,
+                                               "Access-Control-Request-Method": "POST",
+                                               "Access-Control-Request-Headers": "content-type,x-api-key"})
+    assert r.status_code == attendu
+    assert (r.headers.get("access-control-allow-origin") == origine) == (attendu == 200)
