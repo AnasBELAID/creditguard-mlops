@@ -1,0 +1,87 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: data/raw/credit_default.csv
+      hash: md5
+      md5: 5d205f92930bf2387cc19391ab0ffb39
+      size: 2698291
+    - path: src/creditguard/data.py
+      hash: md5
+      md5: 173cfdd0c963ef48823c985175dd1496
+      size: 2621
+    - path: src/preparer.py
+      hash: md5
+      md5: 1c9022ab78259440889fd344eddeb653
+      size: 910
+    params:
+      params.yaml:
+        preparation.random_state: 42
+        preparation.test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b292b5f250be06e2e9b58871c18ead13
+      size: 540050
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 70ac57846553f055974b967d694e0e9d
+      size: 2158435
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 70ac57846553f055974b967d694e0e9d
+      size: 2158435
+    - path: src/creditguard/modele.py
+      hash: md5
+      md5: 89068b4315f763398f03547768aae967
+      size: 1130
+    - path: src/entrainer.py
+      hash: md5
+      md5: da263bc5cb6f59d86749b4cb32646ad0
+      size: 701
+    params:
+      params.yaml:
+        entrainement.max_depth: 10
+        entrainement.min_samples_leaf: 5
+        entrainement.n_estimators: 300
+        entrainement.random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: d0a066d2ab7d3891ec8fbccd774da517
+      size: 21990073
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: b292b5f250be06e2e9b58871c18ead13
+      size: 540050
+    - path: models/model.pkl
+      hash: md5
+      md5: d0a066d2ab7d3891ec8fbccd774da517
+      size: 21990073
+    - path: src/evaluer.py
+      hash: md5
+      md5: dec36d87b82f96f7396f1039429a9bf8
+      size: 1312
+    params:
+      params.yaml:
+        decision.seuil: 0.3
+    outs:
+    - path: reports/confusion.png
+      hash: md5
+      md5: c7df3177e490091c98b52404de1e038e
+      size: 19817
+    - path: reports/metrics.json
+      hash: md5
+      md5: 0a43cc27f0cbd94ba826604bc3e53239
+      size: 105
+    - path: reports/roc.png
+      hash: md5
+      md5: d4b7e4de89c9b637531cab458add0514
+      size: 29589
