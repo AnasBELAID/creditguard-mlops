@@ -1,0 +1,13 @@
+# Dependances minimales pour la chaine GitHub Actions (versions epinglees, Python 3.13)
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+joblib==1.6.0
+pyyaml==6.0.4
+matplotlib==3.11.2
+ucimlrepo==0.0.7
+xlrd==2.0.2
+requests==2.34.2
+dvc==3.67.1
+pytest==9.2.0
+ruff==0.17.7
