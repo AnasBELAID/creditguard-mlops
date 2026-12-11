@@ -2,6 +2,10 @@
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
 
+# Familles essayees par FLAML. lrl1/lrl2 sont exclues : FLAML 2.8 leur passe n_jobs,
+# parametre retire de LogisticRegression dans scikit-learn 1.10 (TypeError).
+FAMILLES_FLAML = ["lgbm", "xgboost", "xgb_limitdepth", "rf", "extra_tree", "sgd"]
+
 
 def construire_modele(p):
     """Foret aleatoire a partir de la section 'entrainement' de params.yaml."""
