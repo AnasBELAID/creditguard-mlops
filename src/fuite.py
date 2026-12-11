@@ -19,7 +19,8 @@ for d in (train, test):                                    # colonne piegee
 Xtr, ytr = train.drop(columns=CIBLE), train[CIBLE]
 Xte, yte = test.drop(columns=CIBLE), test[CIBLE]
 a = AutoML()
-a.fit(Xtr, ytr, task="classification", metric="roc_auc", time_budget=30, seed=42, verbose=0, estimator_list=FAMILLES_FLAML)
+a.fit(Xtr, ytr, task="classification", metric="roc_auc", time_budget=30, seed=42, verbose=0,
+      estimator_list=FAMILLES_FLAML)
 
 print("famille retenue :", a.best_estimator)
 modele = a.model.estimator
