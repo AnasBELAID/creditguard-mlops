@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.inspection import permutation_importance  # noqa: E402
 
-from xai_commun import SORTIE, X, m, Xte, yte  # noqa: E402
+from xai_commun import SORTIE, X, Xte, m, yte  # noqa: E402
 
 r = permutation_importance(m, Xte, yte, scoring="roc_auc", n_repeats=10, random_state=0, n_jobs=-1)
 interne = pd.Series(m.feature_importances_, index=X.columns)

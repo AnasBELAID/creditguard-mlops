@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import shap  # noqa: E402
 
-from xai_commun import CAS, SORTIE, m, Xte, yte  # noqa: E402
+from xai_commun import CAS, SORTIE, Xte, m, yte  # noqa: E402
 from xai_global import explicateur  # noqa: E402
 
 ex = explicateur()

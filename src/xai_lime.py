@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import pandas as pd  # noqa: E402
 from lime.lime_tabular import LimeTabularExplainer  # noqa: E402
 
-from xai_commun import CAS, SORTIE, X, m, Xtr  # noqa: E402
+from xai_commun import CAS, SORTIE, X, Xtr, m  # noqa: E402
 
 SUIVIES = ["PAY_0", "PAY_2", "LIMIT_BAL", "BILL_AMT1", "PAY_4", "PAY_3"]   # top SHAP du client
 

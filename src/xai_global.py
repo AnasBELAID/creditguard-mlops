@@ -8,7 +8,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import shap  # noqa: E402
 
-from xai_commun import SORTIE, m, Xte, Xtr  # noqa: E402
+from xai_commun import SORTIE, Xte, Xtr, m  # noqa: E402
 
 
 def explicateur():

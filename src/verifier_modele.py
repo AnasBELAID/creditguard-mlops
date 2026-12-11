@@ -2,7 +2,7 @@
 import mlflow
 from sklearn.metrics import confusion_matrix, f1_score, precision_score, recall_score, roc_auc_score
 
-from xai_commun import CAS, NOM, REF, SEUIL, VERSION, m, Xte, yte
+from xai_commun import CAS, NOM, REF, SEUIL, VERSION, Xte, m, yte
 
 run = mlflow.get_run(VERSION.run_id)                                # le run qui a produit le modele
 proba = m.predict_proba(Xte)[:, 1]

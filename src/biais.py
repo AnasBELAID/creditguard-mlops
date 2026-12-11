@@ -6,7 +6,7 @@ import json
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from xai_commun import SEUIL, SORTIE, m, Xte, yte
+from xai_commun import SEUIL, SORTIE, Xte, m, yte
 
 d = Xte.assign(y=yte.values, p=m.predict_proba(Xte)[:, 1])
 d["signale"] = (d["p"] >= SEUIL).astype(int)

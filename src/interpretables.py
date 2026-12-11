@@ -9,7 +9,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, export_text
 
-from xai_commun import CAS, SEUIL, SORTIE, X, m, Xte, Xtr, ytr, yte
+from xai_commun import CAS, SEUIL, SORTIE, X, Xte, Xtr, m, yte, ytr
 
 res = {}
 MONTANTS = ["LIMIT_BAL"] + [f"PAY_AMT{i}" for i in range(1, 7)]    # toujours >= 0
